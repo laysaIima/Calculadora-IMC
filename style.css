@@ -1,0 +1,211 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Segoe UI', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* define a fonte (se não tiver Segoe UI, usa Tahoma, etc.)*/
+    background: linear-gradient(135deg, #e8f5e8 0%, #f0f8ff 100%); /* gradiente diagonal do verde claro para azul claro */
+    min-height: 100vh; /* altura mínima = 100% da tela (vh = viewport height) */
+    display: flex; /*  transforma em container flexível */
+    align-items: center; /* centraliza verticalmente */
+    justify-content: center; /* centraliza horizontalmente */
+    padding: 20px; /* espaçamento interno de 20px */
+    color: #2c3e50;
+}
+
+.container {
+    background: white; /* fundo branco clean (minimalista) */
+    padding: 40px; /* espaço interno generoso */
+    border-radius: 20px; /* campos bem arredondados (moderno) */
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1); /* sombra sutil para elevar da página */
+    max-width: 500px; /* não crescer além de 500px (boa leitura) */
+    width: 100%; /* usa toda largura disponível ate 500px */
+    border: 1px solid rgba(46, 204, 113, 0.1); /* bordinha verde bem sutil */
+}
+h1{
+    text-align: center;
+    color: #27ae60;
+    margin-bottom: 30px;
+    font-size: 2.2em;
+    font-weight: 300;
+    position: relative;
+}
+h1::after{ /* cria um elemento "fantasma" depois do h1 */
+    content: ''; /* conteúdo vazio (só visual) */
+    position: absolute; /* posição absoluta em relação ao h1 */
+    bottom: -10px; /* 10px abaixo do texto */
+    left: 50%; /* começa no meio */
+    transform: translateX(-50%); /* move 50% da própria largura pra esquerda (centraliza) */
+    width: 60px; /* linha de 60px */ 
+    height: 3px; /* linha de 3px */
+    background: linear-gradient(90deg, #27ae60, #2ecc71); /* gradiente verde */
+    border-radius: 2px;
+}
+.input-group {
+    margin-bottom: 25px; /* espaço de 25px entre cada grupo (peso e altura) */
+    position: relative; /* torna o elemento uma "referência" para elementos filhos absolutos (caso precise depois) */
+    /* Analogia: É como criar "gavetas" organizadas, cada uma com seu espaço */
+}
+label {
+    display: block; /* faz o label ocupar linha inteira (fica em cima do input) */
+    margin-bottom: 8px; /* pequeno espaço entre label e input */
+    color: #34495e; /* cinza escuro profissional (não preto puro - mais suave) */
+    font-weight: 500; /* peso médio (nem normal 400, nem bold 700) */
+    font-size: 1em; /* tamanho padrã do navegador */
+    /* Resultado: Rótulos legíveis e bem posicionados */
+}
+input {
+    width: 100%; /* ocupa toda largura disponível */
+    padding: 15px 20px; /* espaço interno (15px cima/baixo, 20px esquerda/direita) */
+    border: 2px solid #e8f4fd; /* broda azul bem clarinha */
+    border-radius: 12px; /* cantos arredondados (consistente com container) */
+    font-size: 1em;
+    background: #fafbfc; /* fundo cinza quase branco (sutil) */
+    transition: all 0.3s ease; /* ANIMAÇÃO - qualquer mudança leva 0.3 segundos suave */
+    color: #2c3e50; /* text escuro para boa legilibidade */
+}
+input:focus{ /* quando clica no campo */
+    outline: none; /* remove a borda padrão feia do navegador */
+    border-color: #3498ab; /* borda azul */
+    background: white; /* fundo fica mais limpo */
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1); /* "brilho" azul ao redor */
+    transform: translateY(-2px); /* levanta 2px (efeito sutil de destaque) */
+}
+input:hover { /* quando passa o mouse */
+    border-color: #27ae60; /* borda verde */
+    background: white; /* fundo mais claro */
+    
+    /* Efeito: campos interativos que respondem ao usuário! */
+
+}
+button {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, #27ae60, #2ecc71); /* gradiente verde diagonal */
+    color: white;
+    border: none; /* remove borda padrão */
+    border-radius: 12px;
+    font-size: 1.1em;
+    font-weight: 600; /* mãozinha quando passar o mouse */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 30px 0;
+    text-transform: uppercase; /* espaçamento entre letras (mais elegante) */
+    letter-spacing: 1px; /* espaço generose em cima e embaixo */
+}
+button:hover {  /* botão que "flutua" quando você passa o mouse! */
+    transform: translateY(-3px); /* levanta 3px */
+    box-shadow: 0 8px 20px rgba(46, 204, 113, 0.4); /* sombra verde forte */
+    background: linear-gradient(135deg, #2ecc71, #27ae60); /* inverte o gradiente (feedback visual) */
+}
+.resultados{
+    /* Simples mais importante */
+    margin-top: 30px; /* espaço generoso entre o botão e os resultados */
+    /* serve oara organizar visualmente as seções */
+}
+#resultado{ /* Resulltado do IMC(número) */
+    /* escolhas de desing */
+    background: linear-gradient(135deg, #3498ab, #2980b9); /* azul médico em gradiente */
+    color: white;
+    padding: 20px;
+    border-radius: 12px;
+    font-size: 1.3em; /* maior que o resto (é o resultado principal) */
+    font-weight: 600; /* texto bem destacado */
+    text-align: center;
+    margin-bottom: 15px;
+    min-height: 60px; /* altura mínima fixa (evita "pular" na tela) */
+    display: flex; /* centralizar perfeitamente o texto */
+    align-items: center; /* centralizar perfeitamente o texto */
+    justify-content: center; /* centralizar perfeitamente o texto */
+    opacity: 0; /* começa invisível */
+    animation: fadeIn 0.6s ease forwards; /* animação de entrada */
+
+}
+#classificacao {
+    background: white; /* fundo branco (menos destaque que o IMC) */
+    border: 2px solid #e8f4fd; /* bordinha azul sutil */
+    padding: 18px;
+    border-radius: 12px;
+    font-size: 1.1em;
+    font-weight: 500;
+    text-align: center;
+    margin-bottom: 15px;
+    color: #2c3e50;
+    min-height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeIn 0.6s ease 0.2s forwards; /* delay de 0.2s (aparece depois do IMC) */
+}
+#faixa-ideal{
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef); /* cinza muito suave (informação complementar) */
+    border-left: 4px solid #27ae60; /* barra verde na lateral (destaque sutil) */
+    padding: 18px;
+    border-radius: 12px;
+    font-size: 1em;
+    text-align: center;
+    color: #2c3e50;
+    min-height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeIn 0.6s ease 0.4s forwards; /* dealy de 0.4s (aparece por último) */
+}
+@keyframes fadeIn { /* cira uma animação chamada "fadeIn" */
+    from { /* estado inicial (invisivel e 20px abaixo) */
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to { /* estado final (visivel na posição normal) */
+        opacity: 1;
+        transform: translateY(0);
+        /* O navegador interpola automaticamente entre os dois estados */
+        /* Efeito: Elementos "deslizam para cima" enquanto aparecem! */
+    }
+}
+.abaixo-peso {
+    background: linear-gradient(135deg, #f39c12, #e67e22) !important;
+    color: white !important;
+}
+.peso-normal { /* Classificações Coloridas */
+    background: linear-gradient(135deg, #27ae60, #2ecc71) !important;
+    color: white !important;
+}
+.sobrepeso{
+    background: linear-gradient(135deg, #f39c12, #d35400) !important;
+    color: white !important;
+
+    /* Verde = saudável, positivo
+    Laranja = atenção, cuidado
+    Vermelho = alerta, risco
+    !important: Força a aplicação mesmo com outras regras CSS. */
+}
+.obesidade {
+    background: linear-gradient(135deg, #e74c3c, #c0392b) !important;
+    color: white !important;
+}
+/* Responsividade */
+@media (max-width: 600px) {
+    .container {
+        padding: 30px 20px;
+        margin: 10px;
+    }
+
+    h1 {
+        font-size: 1.8em;
+    }
+
+    input, button {
+        padding: 15px;
+        font-size: 1em;
+    }
+}
+/* estados vazios dos resultados */
+#resultado:empty,
+#classificacao:empty,
+#faixa-ideal:empty{
+    display: none;
+}
